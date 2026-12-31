@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QR Love</title>
+<style>
+body{font-family:sans-serif;text-align:center;background:#fff0f5;margin:0;padding:20px}
+input{width:90%;max-width:480px;padding:10px}
+button{padding:10px 18px;margin:8px;border:0;border-radius:99px;background:#d60e64;color:#fff}
+canvas{width:100%;max-width:500px;display:block;margin:auto}
+</style></head><body>
+<h2>QR Love 💗</h2>
+<input id="u" placeholder="Tempel link di sini"><br>
+<button id="g">Buat QR</button><button id="d">Download PNG</button>
+<canvas id="c" width="1000" height="1000"></canvas>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+const u=document.getElementById('u'),c=document.getElementById('c'),x=c.getContext('2d');
+u.value=new URL('./',location.href).href;
+function draw(){
+  const q=qrcode(0,'H');q.addData(u.value.trim());q.make();
+  const n=q.getModuleCount(),L=520,m=L/(n+4),h=L/2,color='#8e0f45';
+  x.setTransform(1,0,0,1,0,0);x.fillStyle='#fff';x.fillRect(0,0,1000,1000);
+  x.translate(500,500+.073*L);x.rotate(Math.PI/4);x.fillStyle=color;
+  for(let r=0;r<n;r++)for(let k=0;k<n;k++)
+    if(q.isDark(r,k))x.fillRect(-h+(k+2)*m,-h+(r+2)*m,m+.5,m+.5);
+  for(let a=-h-h;a<h;a+=m)for(let b=-h-h;b<h;b+=m){
+    const i=a+m/2,j=b+m/2;
+    const kiri=i<-h-m/2&&Math.hypot(i+h,j)<h-m/2;
+    const kanan=j<-h-m/2&&Math.hypot(i,j+h)<h-m/2;
+    if((kiri||kanan)&&Math.random()<.55){x.beginPath();x.arc(i,j,m*.45,0,7);x.fill();}
+  }
+}
+document.getElementById('g').onclick=draw;
+document.getElementById('d').onclick=()=>{const a=document.createElement('a');a.download='qr-love.png';a.href=c.toDataURL();a.click();};
+draw();
+</script></body></html>
