@@ -1,42 +1,62 @@
 <!doctype html>
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Untukmu 💗</title>
+<title>Untukmu</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Parisienne&display=swap" rel="stylesheet">
 <style>
-html,body{margin:0;height:100%;background:#050505;color:#fff;font-family:Georgia,serif}
-section{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;box-sizing:border-box;text-align:center}
+html,body{margin:0;height:100%;background:#2b1519;color:#f4e9da;font-family:'Cormorant Garamond',Georgia,serif;font-size:18px}
+section{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:14px;padding:16px;box-sizing:border-box;text-align:center;overflow:auto}
 [hidden]{display:none!important}
-input{font-size:28px;width:180px;text-align:center;letter-spacing:8px;padding:10px;border-radius:12px;border:2px solid #d60e64}
-button{padding:12px 26px;border:0;border-radius:99px;background:#d60e64;color:#fff;font-size:16px;cursor:pointer}
-#amplop{font-size:96px;background:none;padding:0}
-#surat{background:#fff0f5;color:#5a1030;border-radius:18px;padding:24px;max-width:420px;max-height:70%;overflow:auto;line-height:1.6}
+button{font:600 18px 'Cormorant Garamond',Georgia,serif;cursor:pointer;color:inherit;background:none;border:1px solid #b8926a;border-radius:4px;padding:8px 22px}
+h1{font:400 42px 'Parisienne',cursive;margin:0}
+p{margin:0}
+#titik{display:flex;gap:18px;margin:10px}
+#titik i{width:13px;height:13px;border:1px solid #d9b58c;border-radius:50%}
+#titik i.isi{background:#d9b58c}
+#tombol{display:grid;grid-template-columns:repeat(3,68px);gap:12px}
+#tombol button{width:68px;height:68px;border-radius:50%;padding:0;font-size:26px;border-color:#6d4a41}
+#tombol button:active{background:#6d4a41}
+#tombol .kecil{border:0;font-size:16px}
+#salah{min-height:22px;font-style:italic;color:#eaa79d}
+#amplop{border:0;padding:0;width:min(88vw,400px)}
+#amplop img{width:100%;display:block;filter:drop-shadow(0 14px 20px #0007);transition:transform .25s}
+#amplop:hover img{transform:translateY(-6px)}
+#surat{display:flex;flex-direction:column;align-items:center;gap:12px}
+#kertas{position:relative;width:min(94vw,430px,48vh);min-width:300px;container-type:inline-size;flex:none}
+#kertas>img{width:100%;display:block}
+#isi{position:absolute;left:19%;right:19%;top:16%;bottom:17%;overflow:auto;display:flex;flex-direction:column;justify-content:safe center;gap:2.2cqw;color:#4a2c25;font-size:4.1cqw;font-weight:600;line-height:1.18}
+#isi h1{font-size:8.2cqw;color:#8d3b3b;line-height:1.2}
 video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-#balik{position:absolute;bottom:20px}
+#bunga{background:#050505}
+#balik{position:absolute;bottom:18px;background:#2b1519cc}
 </style></head><body>
 
 <section id="kunci">
-  <h2>Ini khusus buat kamu 🔒</h2>
-  <div>Masukkan tanggal lahirmu (tanggal & bulan)</div>
-  <input id="pw" type="password" inputmode="numeric" maxlength="4" placeholder="••••">
-  <button id="masuk">Buka</button>
+  <h1>Untukmu</h1>
+  <p>Masukkan tanggal dan bulan lahirmu</p>
+  <div id="titik"><i></i><i></i><i></i><i></i></div>
   <div id="salah"></div>
+  <div id="tombol"></div>
 </section>
 
 <section id="kartu" hidden>
-  <button id="amplop">💌</button>
-  <div id="ajak">Klik kartunya</div>
+  <button id="amplop" aria-label="Buka surat"><img src="amplop.png" alt="Amplop bersegel"></button>
+  <p id="ajak">Ketuk amplopnya untuk membuka</p>
   <div id="surat" hidden>
-    <h2>Selamat Tahun Baru 2027 🎆</h2>
-    <p>Sayang, terima kasih sudah menemani aku sepanjang tahun ini. Terima kasih sudah sabar, sudah mendengarkan, dan tetap ada di saat aku lagi susah.</p>
-    <p>Di tahun yang baru, semoga kamu selalu sehat, bahagia, dan semua impianmu pelan-pelan tercapai. Aku mau terus ada di samping kamu.</p>
-    <p>Aku sayang kamu 💗</p>
-    <button id="lanjut">Lihat bungamu 💐</button>
+    <div id="kertas"><img src="kertas.png" alt="">
+      <div id="isi">
+        <h1>Selamat<br>Tahun Baru</h1>
+        <p>Kurasa, bagian terbaik dari tahun ini adalah bertemu denganmu.<br>Terima kasih sudah ada di dalam cerita tahun ini.</p>
+        <p>Mungkin terdengar sederhana, tapi kehadiranmu berarti begitu banyak buatku. Untuk tahun depan, aku cuma berharap kita masih diberi waktu untuk saling menjaga, menumbuhkan lebih banyak tawa, dan tetap pulang ke ruang yang sama.</p>
+      </div>
+    </div>
+    <button id="lanjut">Ada bunga untukmu</button>
   </div>
 </section>
 
 <section id="bunga" hidden>
   <video src="buket.mp4" muted loop playsinline preload="auto"></video>
-  <button id="balik">Baca kartu lagi 💌</button>
+  <button id="balik">Baca suratnya lagi</button>
 </section>
 
 <audio id="lagu" src="lagu.mp3" loop></audio>
@@ -59,12 +79,28 @@ function musik(){
   if(jalan)return; jalan=true;
   $('lagu').play().catch(kotakMusik);
 }
-function cek(){
-  if($('pw').value==='2604'){musik();$('kunci').hidden=true;$('kartu').hidden=false;}
-  else{$('salah').textContent='Sandinya salah, coba lagi 🥺';$('pw').value='';}
+let pin='';
+function tekan(k){
+  if(pin.length>=4&&k!=='hapus')return;
+  pin=k==='hapus'?pin.slice(0,-1):pin+k;
+  $('salah').textContent='';
+  document.querySelectorAll('#titik i').forEach((d,i)=>d.classList.toggle('isi',i<pin.length));
+  if(pin.length<4)return;
+  if(pin==='2604'){musik();$('kunci').hidden=true;$('kartu').hidden=false;}
+  else setTimeout(()=>{pin='';tekan('hapus');$('salah').textContent='Belum tepat, coba lagi.';},250);
 }
-$('masuk').onclick=cek;
-$('pw').onkeydown=e=>{if(e.key==='Enter')cek();};
+['1','2','3','4','5','6','7','8','9','','0','hapus'].forEach(k=>{
+  const t=document.createElement(k?'button':'span');
+  t.textContent=k==='hapus'?'Hapus':k;
+  if(k==='hapus')t.className='kecil';
+  if(k)t.onclick=()=>tekan(k);
+  $('tombol').append(t);
+});
+addEventListener('keydown',e=>{
+  if($('kunci').hidden)return;
+  if(/^[0-9]$/.test(e.key))tekan(e.key);
+  if(e.key==='Backspace')tekan('hapus');
+});
 $('amplop').onclick=()=>{$('amplop').hidden=$('ajak').hidden=true;$('surat').hidden=false;};
 $('lanjut').onclick=()=>{$('kartu').hidden=true;$('bunga').hidden=false;v.currentTime=0;v.play();};
 $('balik').onclick=()=>{v.pause();$('bunga').hidden=true;$('kartu').hidden=false;};
