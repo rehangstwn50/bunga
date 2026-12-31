@@ -1,16 +1,71 @@
 <!doctype html>
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bunga untukmu 💐</title>
+<title>Untukmu 💗</title>
 <style>
-html,body{margin:0;height:100%;background:#050505}
-video{width:100%;height:100%;object-fit:contain}
-button{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);padding:12px 24px;border:0;border-radius:99px;background:#d60e64;color:#fff;font-size:16px}
+html,body{margin:0;height:100%;background:#050505;color:#fff;font-family:Georgia,serif}
+section{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;box-sizing:border-box;text-align:center}
+[hidden]{display:none!important}
+input{font-size:28px;width:180px;text-align:center;letter-spacing:8px;padding:10px;border-radius:12px;border:2px solid #d60e64}
+button{padding:12px 26px;border:0;border-radius:99px;background:#d60e64;color:#fff;font-size:16px;cursor:pointer}
+#amplop{font-size:96px;background:none;padding:0}
+#surat{background:#fff0f5;color:#5a1030;border-radius:18px;padding:24px;max-width:420px;max-height:70%;overflow:auto;line-height:1.6}
+video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#balik{position:absolute;bottom:20px}
 </style></head><body>
-<video src="buket.mp4" autoplay muted loop playsinline></video>
-<button hidden>Buka bunga 💐</button>
+
+<section id="kunci">
+  <h2>Ini khusus buat kamu 🔒</h2>
+  <div>Masukkan tanggal lahirmu (tanggal & bulan)</div>
+  <input id="pw" type="password" inputmode="numeric" maxlength="4" placeholder="••••">
+  <button id="masuk">Buka</button>
+  <div id="salah"></div>
+</section>
+
+<section id="kartu" hidden>
+  <button id="amplop">💌</button>
+  <div id="ajak">Klik kartunya</div>
+  <div id="surat" hidden>
+    <h2>Selamat Tahun Baru 2027 🎆</h2>
+    <p>Sayang, terima kasih sudah menemani aku sepanjang tahun ini. Terima kasih sudah sabar, sudah mendengarkan, dan tetap ada di saat aku lagi susah.</p>
+    <p>Di tahun yang baru, semoga kamu selalu sehat, bahagia, dan semua impianmu pelan-pelan tercapai. Aku mau terus ada di samping kamu.</p>
+    <p>Aku sayang kamu 💗</p>
+    <button id="lanjut">Lihat bungamu 💐</button>
+  </div>
+</section>
+
+<section id="bunga" hidden>
+  <video src="buket.mp4" muted loop playsinline preload="auto"></video>
+  <button id="balik">Baca kartu lagi 💌</button>
+</section>
+
+<audio id="lagu" src="lagu.mp3" loop></audio>
+
 <script>
-const v=document.querySelector('video'),b=document.querySelector('button');
-v.play().catch(()=>b.hidden=false);
-b.onclick=()=>{v.play();b.hidden=true};
+const $=id=>document.getElementById(id), v=document.querySelector('video');
+let jalan=false;
+function kotakMusik(){
+  const ac=new (window.AudioContext||window.webkitAudioContext)();
+  const nada=[523,659,784,659,880,784,659,587,523,587,659,784,698,659,587,523];
+  let i=0;
+  setInterval(()=>{
+    const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;
+    o.frequency.value=nada[i++%nada.length];
+    g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+1.2);
+    o.connect(g).connect(ac.destination);o.start(t);o.stop(t+1.2);
+  },420);
+}
+function musik(){
+  if(jalan)return; jalan=true;
+  $('lagu').play().catch(kotakMusik);
+}
+function cek(){
+  if($('pw').value==='2604'){musik();$('kunci').hidden=true;$('kartu').hidden=false;}
+  else{$('salah').textContent='Sandinya salah, coba lagi 🥺';$('pw').value='';}
+}
+$('masuk').onclick=cek;
+$('pw').onkeydown=e=>{if(e.key==='Enter')cek();};
+$('amplop').onclick=()=>{$('amplop').hidden=$('ajak').hidden=true;$('surat').hidden=false;};
+$('lanjut').onclick=()=>{$('kartu').hidden=true;$('bunga').hidden=false;v.currentTime=0;v.play();};
+$('balik').onclick=()=>{v.pause();$('bunga').hidden=true;$('kartu').hidden=false;};
 </script></body></html>
